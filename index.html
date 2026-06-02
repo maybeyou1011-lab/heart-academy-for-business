@@ -486,10 +486,10 @@ function stepBody(){
   }
   else if (step === 5){
     body.append(
-      field("有沒有「不能講」或「最好避開」的話題、案例、人名？", false, textArea("taboos", { placeholder: "例：請避免提及前任主管的離職、X 部門與 Y 部門的衝突⋯⋯" })),
+      field("是否有「不能講」或「最好避開」的話題、案例、人名？", false, textArea("taboos", { placeholder: "例：希望避免提及的特定議題、案例或人名⋯⋯（沒有可留空）" })),
       field("互動式教學（提問、邀請學員分享）公司文化能接受嗎？", true, radioGroup("interactionTolerance", INTERACTION_OPTIONS, 1)),
       field("講師預算範圍", true, radioGroup("budget", BUDGET_OPTIONS, 2)),
-      field("歡迎補充任何想讓我們知道、但上面沒問到的事", false, textArea("additionalNotes", { placeholder: "例：希望保留 15 分鐘 Q&A、希望老師現場簽書、其他需求⋯⋯" }))
+      field("歡迎補充任何想讓我們知道、於前面的選項中無提及的事項", false, textArea("additionalNotes", { placeholder: "例：希望保留 15 分鐘 Q&A、希望老師現場簽書、其他需求⋯⋯" }))
     );
   }
   return body;
@@ -594,7 +594,7 @@ function showThanks(){
     '<p class="eyebrow">Inquiry Received</p>' +
     '<h2>收到了，謝謝您的邀約</h2>' +
     '<p>我們已將 <span class="strong">' + escapeHtml(data.companyName) + '</span> 的需求送進鷹桃老師的信箱。<br />三個工作天內，我們會以 Email 回覆給您：<br /><span class="strong">' + escapeHtml(data.contactEmail) + '</span></p>' +
-    '<div class="pill">如為急件，請來信 contact@maybeyou.care</div>';
+    '<a class="pill" href="http://lin.ee/N216D1r" target="_blank" rel="noopener" style="text-decoration:none; color:var(--gold-dark); font-weight:500;">如為急件，請點此私訊心學院官方 LINE →</a>';
   card.appendChild(box);
   card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
