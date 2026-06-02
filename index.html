@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>企業內訓邀約｜鷹桃幫心學院</title>
+<meta name="description" content="邀請鷹桃為您的公司量身打造一場「被聽見」的內訓。職場溝通、個人特質、口條訓練——讓企業裡的每個人都能被聽見。" />
+
+<!-- Open Graph：分享到 LINE/FB 時的預覽卡 -->
+<meta property="og:title" content="企業內訓邀約｜鷹桃幫心學院" />
+<meta property="og:description" content="讓企業裡的每個人，都能被聽見。邀請鷹桃出門講課。" />
+<meta property="og:type" content="website" />
+
+<!-- 中文字型走 Google Fonts CDN（不打包，載入快） -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ====== 心學院金色系配色（沿用 globals.css 的 token） ====== */
+  :root {
+    --gold: #C9A356;
+    --gold-light: #F2DDA4;
+    --gold-dark: #8B6F2A;
+    --bg-cream: #FDF8F0;
+    --bg-warm: #F5EDE0;
+    --text-dark: #2D2520;
+    --text-body: #5C4F43;
+    --text-light: #9B8E82;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: var(--text-body);
+    background: var(--bg-cream);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: "Noto Serif TC", "Noto Sans TC", serif; color: var(--text-dark); }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .wrap-narrow { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* ====== Hero ====== */
+  .hero {
+    background: linear-gradient(to bottom, var(--bg-warm), var(--bg-cream) 60%, var(--white));
+    text-align: center;
+    padding: 80px 0 64px;
+  }
+  .hero .eyebrow {
+    font-size: 13px; letter-spacing: 0.3em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 6vw, 52px); font-weight: 700; line-height: 1.25; margin-bottom: 24px;
+  }
+  .hero .lead {
+    font-size: clamp(16px, 2.4vw, 19px); color: var(--text-body);
+    max-width: 640px; margin: 0 auto 40px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .tag {
+    padding: 6px 18px; background: rgba(255,255,255,.7);
+    border: 1px solid rgba(242,221,164,.5); border-radius: 999px;
+    font-size: 14px; color: var(--text-light);
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 30px; background: var(--gold); color: #fff;
+    font-weight: 500; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(201,163,86,.3); transition: background .2s;
+    border: none; cursor: pointer; font-size: 16px;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--gold-dark); }
+  .hero .btn-primary { margin-top: 48px; }
+
+  /* ====== 區塊通用 ====== */
+  section.block { padding: 64px 0; }
+  section.block.warm { background: rgba(245,237,224,.4); }
+  .sec-head { text-align: center; margin-bottom: 48px; }
+  .sec-head .eyebrow {
+    font-size: 12px; letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-head h2 { font-size: clamp(24px, 4vw, 32px); }
+  .sec-head .sub { font-size: 14px; color: var(--text-light); margin-top: 8px; }
+
+  /* ====== 三大講題 ====== */
+  .grid3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .topic-card {
+    background: #fff; border-radius: 16px; padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04); border: 1px solid rgba(242,221,164,.5);
+  }
+  .topic-card .sub { font-size: 12px; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .topic-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .topic-card p { font-size: 14px; }
+
+  /* ====== SOP 三步驟 ====== */
+  .step-item { text-align: center; padding: 0 8px; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border-radius: 999px;
+    background: rgba(242,221,164,.3); color: var(--gold);
+    font-weight: 700; font-size: 20px; margin-bottom: 16px;
+    font-family: "Noto Serif TC", serif;
+  }
+  .step-item h3 { font-size: 18px; margin-bottom: 8px; }
+  .step-item p { font-size: 14px; }
+
+  /* ====== Wizard 表單 ====== */
+  .form-card {
+    background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.07); border: 1px solid rgba(242,221,164,.5);
+  }
+  .progress { display: flex; gap: 8px; padding: 32px 32px 0; }
+  .progress .bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(242,221,164,.4); transition: background .3s; }
+  .progress .bar.on { background: var(--gold); }
+
+  .step-head { padding: 24px 32px 0; }
+  .step-head .eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .step-head h2 { font-size: clamp(22px, 4vw, 30px); margin-top: 4px; }
+  .step-head .sub { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+  .step-body { padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .field-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) {
+    .field-row.cols2 { grid-template-columns: repeat(2, 1fr); }
+    .field-row.cols3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  label.lbl { display: block; font-size: 14px; font-weight: 500; color: var(--text-dark); margin-bottom: 6px; }
+  label.lbl .req { color: var(--gold); margin-left: 4px; }
+
+  input[type="text"], input[type="tel"], input[type="email"], input[type="number"], textarea, select {
+    width: 100%; padding: 10px 16px; border-radius: 8px;
+    border: 1px solid rgba(242,221,164,.6); background: #fff;
+    color: var(--text-dark); font-size: 15px; font-family: inherit;
+  }
+  textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,163,86,.2);
+  }
+  ::placeholder { color: rgba(155,142,130,.7); }
+
+  /* radio 卡片 */
+  .radio-grid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .radio-grid.c2 { grid-template-columns: repeat(2, 1fr); } }
+  .radio-card {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    border-radius: 8px; border: 2px solid rgba(242,221,164,.4); background: #fff;
+    cursor: pointer; transition: border-color .15s, background .15s; font-size: 14px; color: var(--text-dark);
+  }
+  .radio-card:hover { border-color: var(--gold-light); }
+  .radio-card.checked { border-color: var(--gold); background: rgba(242,221,164,.2); }
+  .radio-card input { accent-color: var(--gold); width: 16px; height: 16px; }
+
+  .check-row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .check-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--text-dark); }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--gold); }
+
+  .hint {
+    background: rgba(245,237,224,.6); border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 14px; color: var(--text-body);
+  }
+
+  .step-foot {
+    padding: 24px 32px; background: rgba(253,248,240,.6);
+    border-top: 1px solid rgba(242,221,164,.3);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .btn-back {
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    color: var(--text-body); font-size: 15px; padding: 10px 20px;
+  }
+  .btn-back:hover { color: var(--text-dark); }
+  .btn-next:disabled { background: rgba(155,142,130,.4); cursor: not-allowed; box-shadow: none; }
+
+  .err-bar {
+    padding: 16px 32px; background: #fef2f2; border-top: 1px solid #fecaca;
+    font-size: 14px; color: #b91c1c;
+  }
+
+  /* 成功頁 */
+  .thanks { text-align: center; padding: 56px 32px; }
+  .thanks .check {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; border-radius: 999px;
+    background: rgba(242,221,164,.3); color: var(--gold); margin-bottom: 24px;
+  }
+  .thanks .eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .thanks h2 { font-size: clamp(22px, 4vw, 30px); margin-bottom: 12px; }
+  .thanks p { color: var(--text-body); max-width: 440px; margin: 0 auto; }
+  .thanks .strong { font-weight: 700; color: var(--text-dark); }
+  .thanks .pill { margin-top: 32px; display: inline-block; font-size: 14px; color: var(--text-light); background: rgba(253,248,240,.8); padding: 8px 16px; border-radius: 999px; }
+
+  /* footer */
+  .foot { padding: 48px 0 80px; text-align: center; font-size: 13px; color: var(--text-light); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ========== Hero ========== -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">For Business · 鷹桃幫心學院 企業專案</p>
+    <h1>讓企業裡的每個人，<br />都能被聽見</h1>
+    <p class="lead">
+      鷹桃將「心有力量、人生有光」帶進你的公司——<br />
+      以一場有溫度、有深度、有改變的內訓或演講，<br />
+      幫團隊重新看見彼此、找回表達的力量。
+    </p>
+    <div class="tags">
+      <span class="tag">職場溝通</span>
+      <span class="tag">個人特質</span>
+      <span class="tag">口條訓練</span>
+      <span class="tag">共識營</span>
+    </div>
+    <a href="#inquiry-form" class="btn-primary">邀請鷹桃出門講課 ↓</a>
+  </div>
+</section>
+
+<!-- ========== 三大講題 ========== -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Signature Topics</p>
+      <h2>招牌講題</h2>
+      <p class="sub">所有講題都會依貴公司情境量身調整</p>
+    </div>
+    <div class="grid3">
+      <div class="topic-card">
+        <p class="sub">Communication × Emotion</p>
+        <h3>職場溝通與情緒力量</h3>
+        <p>把會議裡的衝突，變成可以對話的時刻。從同理出發，讓跨部門協作不再卡關。</p>
+      </div>
+      <div class="topic-card">
+        <p class="sub">Personal Branding</p>
+        <h3>個人特質與舞台魅力</h3>
+        <p>提案、簡報、面對客戶——短時間內展現獨特性，讓對方在數十個人之中，記得你。</p>
+      </div>
+      <div class="topic-card">
+        <p class="sub">Speak with Heart</p>
+        <h3>口條 × 共感 × 幽默</h3>
+        <p>不靠話術、不靠技巧，而是用真誠的表達讓人想繼續聽。最適合需要對外溝通的團隊。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 邀約 SOP ========== -->
+<section class="block warm">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2>三步驟，敲定一場好課</h2>
+    </div>
+    <div class="grid3">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <h3>填寫需求</h3>
+        <p>約 5 分鐘，告訴我們這場活動的脈絡與目的</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <h3>三天回覆</h3>
+        <p>鷹桃老師親自看完，在 3 個工作天內 Email 回覆</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <h3>確認檔期</h3>
+        <p>報價與內容方向取得共識後，正式敲定合作</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Inquiry Form ========== -->
+<section class="block" id="inquiry-form">
+  <div class="wrap-narrow">
+    <div class="sec-head">
+      <p class="eyebrow">Inquiry Form</p>
+      <h2>邀請鷹桃出門講課</h2>
+      <p class="sub">共 5 個分區、約 5–8 分鐘可填完</p>
+    </div>
+
+    <!-- wizard 卡片，由 JS 渲染 -->
+    <div class="form-card" id="formCard"></div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="foot">
+  鷹桃幫心學院 · 美你的事國際有限公司<br />
+  02-8695-1188 · contact@maybeyou.care
+</footer>
+
+<script>
+/* ========================================================================
+   設定區：表單直接送到心學院後台 API
+   資料會進心學院資料庫，後台 /admin/business-inquiries 看得到。
+   （換網域時改這一行就好）
+   ======================================================================== */
+const API_URL = "https://maybeyou-heart.zeabur.app/api/for-business";
+
+/* ====== 選項定義（對齊原心學院表單） ====== */
+// 注意：value 用代碼，要跟心學院 app 內表單一致，後台才對得上對照表
+const VENUE_OPTIONS = [
+  { value: "internal", label: "公司內部" },
+  { value: "external", label: "外部租借" },
+  { value: "online", label: "線上" },
+  { value: "hybrid", label: "混合" },
+];
+const SOURCE_OPTIONS = [
+  "朋友／同事推薦", "聽過鷹桃的演講", "鷹桃幫心學院官網",
+  "社群媒體（FB / IG / Threads）", "Podcast", "搜尋引擎", "其他",
+];
+const INTERACTION_OPTIONS = [
+  { value: "open", label: "完全 OK，員工樂於互動" },
+  { value: "depends", label: "看狀況，部分人會比較拘謹" },
+  { value: "avoid", label: "建議避免，怕冷場" },
+  { value: "unsure", label: "不確定，請老師判斷" },
+];
+const BUDGET_OPTIONS = [
+  { value: "<5k", label: "5,000 以下" },
+  { value: "5k-1w", label: "5,000 – 10,000" },
+  { value: "1w-3w", label: "10,000 – 30,000" },
+  { value: "3w-5w", label: "30,000 – 50,000" },
+  { value: ">5w", label: "50,000 以上" },
+  { value: "ask", label: "請鷹桃老師報價" },
+];
+
+const STEPS = [
+  { title: "基本資訊", sub: "先讓我們認識你的公司" },
+  { title: "活動細節", sub: "想了解這場活動的形式與規模" },
+  { title: "聽眾輪廓", sub: "認識你的學員，我們才能設計對的內容" },
+  { title: "預期的講座效果", sub: "希望學員聽完這場講座帶走什麼具體改變" },
+  { title: "邊界與預算", sub: "讓我們完整地了解這次合作" },
+];
+
+/* 各步驟必填欄位（前端擋一次） */
+const REQUIRED_BY_STEP = {
+  1: ["companyName","industry","contactName","contactPhone","contactEmail","eventDate","venueType","duration"],
+  2: ["inviteReason"],
+  3: ["audienceLevels","audienceWork","expectedTopic"],
+  4: ["desiredChanges"],
+  5: ["interactionTolerance","budget"],
+};
+
+/* ====== 狀態 ====== */
+let step = 1;
+const data = {
+  companyName:"", industry:"", contactName:"", contactPhone:"", contactEmail:"",
+  eventDate:"", venueType:"", venueAddress:"", duration:"", participants:"",
+  needRecording:false, needHandout:false, inviteReason:"", source:"",
+  audienceLevels:"", audienceWork:"", pastTraining:"", expectedTopic:"",
+  desiredChanges:"", worriedBehaviors:"", agendaContext:"", taboos:"",
+  interactionTolerance:"", budget:"", additionalNotes:"",
+};
+let submitting = false;
+
+/* ====== 小工具：建立 DOM ====== */
+function el(tag, props={}, ...kids){
+  const n = document.createElement(tag);
+  for (const k in props){
+    if (k === "class") n.className = props[k];
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2).toLowerCase(), props[k]);
+    else if (k === "html") n.innerHTML = props[k];
+    else n.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+  return n;
+}
+
+function field(labelText, required, control){
+  const lbl = el("label", { class: "lbl" });
+  lbl.innerHTML = labelText + (required ? ' <span class="req">*</span>' : '');
+  return el("div", {}, lbl, control);
+}
+
+function textInput(key, opts={}){
+  const inp = el("input", {
+    type: opts.type || "text",
+    placeholder: opts.placeholder || "",
+    value: data[key],
+    onInput: e => { data[key] = e.target.value; refreshButtons(); },
+  });
+  if (opts.min) inp.min = opts.min;
+  return inp;
+}
+function textArea(key, opts={}){
+  const ta = el("textarea", {
+    placeholder: opts.placeholder || "",
+    onInput: e => { data[key] = e.target.value; refreshButtons(); },
+  });
+  if (opts.rows) ta.rows = opts.rows;
+  ta.value = data[key];
+  return ta;
+}
+function radioGroup(key, options, cols){
+  const grid = el("div", { class: "radio-grid" + (cols === 2 ? " c2" : "") });
+  options.forEach(opt => {
+    const card = el("label", { class: "radio-card" + (data[key] === opt.value ? " checked" : "") });
+    const input = el("input", { type: "radio", name: key });
+    input.checked = data[key] === opt.value;
+    input.addEventListener("change", () => { data[key] = opt.value; render(); });
+    card.appendChild(input);
+    card.appendChild(el("span", {}, opt.label));
+    grid.appendChild(card);
+  });
+  return grid;
+}
+
+/* ====== 每步驟內容 ====== */
+function stepBody(){
+  const body = el("div", { class: "step-body" });
+  if (step === 1){
+    const r1 = el("div", { class: "field-row cols2" },
+      field("公司名稱", true, textInput("companyName", { placeholder: "例：○○有限公司" })),
+      field("產業", true, textInput("industry", { placeholder: "例：公關／設計／金融" }))
+    );
+    const r2 = el("div", { class: "field-row cols3" },
+      field("對接窗口", true, textInput("contactName", { placeholder: "您的稱呼" })),
+      field("聯絡電話", true, textInput("contactPhone", { type: "tel", placeholder: "0912-345-678" })),
+      field("Email", true, textInput("contactEmail", { type: "email", placeholder: "you@company.com" }))
+    );
+    const dateF = field("舉辦日期", true, textInput("eventDate", { placeholder: "建議提供 2–3 個候選日期，例：2026/7/24（五）或 2026/7/31（五）" }));
+
+    const venueControl = el("div", {}, radioGroup("venueType", VENUE_OPTIONS, 2));
+    if (data.venueType && data.venueType !== "online"){
+      const addr = el("div", { style: "margin-top:12px;" }, textInput("venueAddress", { placeholder: "場地名稱＋地址（例：大直典華 5F 宴會廳）" }));
+      venueControl.appendChild(addr);
+    }
+    const venueF = field("場地形式", true, venueControl);
+    const durF = field("預期講座時數", true, textInput("duration", { placeholder: "請填寫，例：2 小時、半天、1.5 小時（可填 0.5 小時為單位）" }));
+    body.append(r1, r2, dateF, venueF, durF);
+  }
+  else if (step === 2){
+    const partF = field("預計參與人數", false, textInput("participants", { type: "number", min: 1, placeholder: "例：35" }));
+
+    const checks = el("div", { class: "check-row" });
+    [["needRecording","需要錄影"],["needHandout","需要紙本／電子講義"]].forEach(([k,t]) => {
+      const lab = el("label");
+      const cb = el("input", { type: "checkbox" });
+      cb.checked = data[k];
+      cb.addEventListener("change", e => { data[k] = e.target.checked; });
+      lab.append(cb, el("span", {}, t));
+      checks.appendChild(lab);
+    });
+    const checkF = field("是否需要錄影或講義", false, checks);
+
+    const reasonF = field("邀約原因", true, textArea("inviteReason", { placeholder: "為什麼想邀請鷹桃？例如：因為部門剛經歷組織調整，想用一場有溫度的內訓凝聚團隊⋯⋯" }));
+
+    const sel = el("select", { onChange: e => { data.source = e.target.value; } });
+    sel.appendChild(el("option", { value: "" }, "請選擇"));
+    SOURCE_OPTIONS.forEach(s => {
+      const o = el("option", { value: s }, s);
+      if (data.source === s) o.selected = true;
+      sel.appendChild(o);
+    });
+    const sourceF = field("從哪邊認識到鷹桃？", false, sel);
+    body.append(partF, checkF, reasonF, sourceF);
+  }
+  else if (step === 3){
+    body.append(
+      field("學員職級組成", true, textArea("audienceLevels", { placeholder: "例：基層 60% / 中階主管 30% / 高階主管 10%" })),
+      field("學員平常的工作內容", true, textArea("audienceWork", { placeholder: "一句話描述他們每天大部分時間在做什麼。例：對客戶提案、跨部門協作⋯⋯" })),
+      field("過去一年內辦過類似內訓嗎？主題是什麼？", false, textArea("pastTraining", { placeholder: "例：去年有上過簡報設計、跨世代溝通⋯⋯" })),
+      field("本次希望的講座主題", true, textArea("expectedTopic", { placeholder: "例：職場溝通技巧、展現個人特質、口條訓練⋯⋯" }))
+    );
+  }
+  else if (step === 4){
+    body.append(
+      el("div", { class: "hint" }, "請盡量具體，這會直接影響我們能為您設計的內容深度。"),
+      field("講座後期望看到的具體變化（請至少寫 3 項）", true, textArea("desiredChanges", { rows: 5, placeholder: "例：\n1. 會議裡敢發言，不再只是點頭\n2. 跨部門 email 不再吵架\n3. 1-on-1 不再尷尬" })),
+      field("透過這場講座你最想改善的是？", false, textArea("worriedBehaviors", { placeholder: "例：同仁在與客戶互動過程中更有溫度，讓對方願意回訪" })),
+      field("這場講座的「上一個議程」和「下一個議程」是什麼？", false, textArea("agendaContext", { placeholder: "例：年度共識營中段、上一場是組織策略簡報、下一場是部門 mingle。若為單獨場次、無前後銜接其他場次，則寫「無」" }))
+    );
+  }
+  else if (step === 5){
+    body.append(
+      field("有沒有「不能講」或「最好避開」的話題、案例、人名？", false, textArea("taboos", { placeholder: "例：請避免提及前任主管的離職、X 部門與 Y 部門的衝突⋯⋯" })),
+      field("互動式教學（提問、邀請學員分享）公司文化能接受嗎？", true, radioGroup("interactionTolerance", INTERACTION_OPTIONS, 1)),
+      field("講師預算範圍", true, radioGroup("budget", BUDGET_OPTIONS, 2)),
+      field("歡迎補充任何想讓我們知道、但上面沒問到的事", false, textArea("additionalNotes", { placeholder: "例：希望保留 15 分鐘 Q&A、希望老師現場簽書、其他需求⋯⋯" }))
+    );
+  }
+  return body;
+}
+
+/* ====== 驗證 ====== */
+function isStepValid(s){
+  const required = REQUIRED_BY_STEP[s];
+  for (const k of required){
+    if (typeof data[k] === "string" && data[k].trim() === "") return false;
+  }
+  if (s === 1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contactEmail)) return false;
+  return true;
+}
+
+/* ====== 主渲染 ====== */
+function render(){
+  const card = document.getElementById("formCard");
+  card.innerHTML = "";
+
+  // 進度條
+  const prog = el("div", { class: "progress" });
+  for (let n = 1; n <= 5; n++) prog.appendChild(el("div", { class: "bar" + (n <= step ? " on" : "") }));
+  card.appendChild(prog);
+
+  // 標題
+  const head = el("div", { class: "step-head" });
+  head.innerHTML = '<p class="eyebrow">Step ' + step + ' / 5</p><h2>' + STEPS[step-1].title + '</h2><p class="sub">' + STEPS[step-1].sub + '</p>';
+  card.appendChild(head);
+
+  // 內容
+  card.appendChild(stepBody());
+
+  // 按鈕區
+  const foot = el("div", { class: "step-foot" });
+  if (step > 1){
+    foot.appendChild(el("button", { class: "btn-back", type: "button", onClick: () => { step = Math.max(1, step-1); render(); } }, "← 上一步"));
+  } else {
+    foot.appendChild(el("span"));
+  }
+  if (step < 5){
+    const next = el("button", { class: "btn-primary btn-next", type: "button", onClick: () => { if (isStepValid(step)) { step = Math.min(5, step+1); render(); } } }, "下一步 →");
+    next.disabled = !isStepValid(step);
+    foot.appendChild(next);
+  } else {
+    const sub = el("button", { class: "btn-primary btn-next", type: "button", onClick: handleSubmit }, submitting ? "送出中…" : "送出邀約 →");
+    sub.disabled = !isStepValid(5) || submitting;
+    foot.appendChild(sub);
+  }
+  card.appendChild(foot);
+}
+
+function refreshButtons(){
+  // 只更新 next/submit 按鈕的 disabled，避免每次打字都重繪整張卡（textarea 失焦）
+  const btn = document.querySelector(".btn-next");
+  if (!btn) return;
+  if (step < 5) btn.disabled = !isStepValid(step);
+  else btn.disabled = !isStepValid(5) || submitting;
+}
+
+/* ====== 送出（直接打心學院 API，JSON） ====== */
+async function handleSubmit(){
+  if (!isStepValid(5) || submitting) return;
+
+  submitting = true;
+  render();
+
+  // 組成跟 app 內表單相同的 JSON：participants 轉數字、其餘照原樣
+  const payload = Object.assign({}, data, {
+    participants: data.participants ? parseInt(data.participants, 10) : null,
+  });
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.ok) throw new Error(json.error || "UNKNOWN");
+    showThanks();
+  } catch (e) {
+    submitting = false;
+    showError("送出失敗，請稍後再試，或直接寫信到 contact@maybeyou.care。");
+    render();
+  }
+}
+
+function showError(msg){
+  const card = document.getElementById("formCard");
+  let bar = card.querySelector(".err-bar");
+  if (!bar){ bar = el("div", { class: "err-bar" }); card.appendChild(bar); }
+  bar.textContent = "⚠️ " + msg;
+}
+
+function showThanks(){
+  const card = document.getElementById("formCard");
+  card.innerHTML = '';
+  const box = el("div", { class: "thanks" });
+  box.innerHTML =
+    '<div class="check"><svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></div>' +
+    '<p class="eyebrow">Inquiry Received</p>' +
+    '<h2>收到了，謝謝您的邀約</h2>' +
+    '<p>我們已將 <span class="strong">' + escapeHtml(data.companyName) + '</span> 的需求送進鷹桃老師的信箱。<br />三個工作天內，我們會以 Email 回覆給您：<br /><span class="strong">' + escapeHtml(data.contactEmail) + '</span></p>' +
+    '<div class="pill">如為急件，請來信 contact@maybeyou.care</div>';
+  card.appendChild(box);
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+/* 啟動 */
+render();
+</script>
+</body>
+</html>
