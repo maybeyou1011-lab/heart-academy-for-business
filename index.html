@@ -186,6 +186,14 @@
     font-size: 14px; color: #b91c1c;
   }
 
+  /* 提示：還缺哪些必填才能繼續 */
+  .need-bar {
+    padding: 12px 32px; background: rgba(242,221,164,.25);
+    border-top: 1px solid rgba(242,221,164,.5);
+    font-size: 13px; color: var(--gold-dark); line-height: 1.6;
+  }
+  .need-bar b { font-weight: 700; }
+
   /* 成功頁 */
   .thanks { text-align: center; padding: 56px 32px; }
   .thanks .check {
@@ -353,6 +361,28 @@ const REQUIRED_BY_STEP = {
   4: ["desiredChanges"],
   5: ["interactionTolerance","budget"],
 };
+
+/* 必填欄位的中文名，給「還缺什麼」提示用 */
+const FIELD_LABELS = {
+  companyName: "公司名稱", industry: "產業", contactName: "對接窗口",
+  contactPhone: "聯絡電話", contactEmail: "Email", eventDate: "舉辦日期",
+  venueType: "場地形式", duration: "預期講座時數", inviteReason: "邀約原因",
+  audienceLevels: "學員職級組成", audienceWork: "學員平常的工作內容",
+  expectedTopic: "本次希望的講座主題", desiredChanges: "課後期望看到的具體變化",
+  interactionTolerance: "互動式教學接受度", budget: "講師預算範圍",
+};
+
+/* 算出目前這步還缺哪些必填（含 Email 格式錯誤），給提示列用 */
+function missingFields(s){
+  const miss = REQUIRED_BY_STEP[s]
+    .filter((k) => typeof data[k] === "string" && data[k].trim() === "")
+    .map((k) => FIELD_LABELS[k] || k);
+  if (s === 1){
+    const em = data.contactEmail.trim();
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) miss.push("Email 格式不正確");
+  }
+  return miss;
+}
 
 /* ====== 狀態 ====== */
 let step = 1;
@@ -540,14 +570,35 @@ function render(){
     foot.appendChild(sub);
   }
   card.appendChild(foot);
+  updateNeedBar();
+}
+
+// 提示列：列出這步還缺哪些必填，告訴使用者為什麼還不能繼續／送出
+function updateNeedBar(){
+  const card = document.getElementById("formCard");
+  if (!card) return;
+  let bar = card.querySelector(".need-bar");
+  const miss = missingFields(step);
+  if (miss.length === 0){
+    if (bar) bar.remove();
+    return;
+  }
+  if (!bar){
+    bar = el("div", { class: "need-bar" });
+    card.appendChild(bar); // 放在按鈕列下方
+  }
+  const action = step < 5 ? "進入下一步" : "送出邀約";
+  bar.innerHTML = "還差這些才能" + action + "：<b>" + miss.join("、") + "</b>";
 }
 
 function refreshButtons(){
-  // 只更新 next/submit 按鈕的 disabled，避免每次打字都重繪整張卡（textarea 失焦）
+  // 打字時即時更新 next/submit 的 disabled + 提示列（不重繪整張卡，避免 textarea 失焦）
   const btn = document.querySelector(".btn-next");
-  if (!btn) return;
-  if (step < 5) btn.disabled = !isStepValid(step);
-  else btn.disabled = !isStepValid(5) || submitting;
+  if (btn){
+    if (step < 5) btn.disabled = !isStepValid(step);
+    else btn.disabled = !isStepValid(5) || submitting;
+  }
+  updateNeedBar();
 }
 
 /* ====== 送出（直接打心學院 API，JSON） ====== */
