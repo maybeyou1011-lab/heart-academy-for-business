@@ -544,9 +544,23 @@ var Demo = (function () {
 
 function web(fn) {
   var args = Array.prototype.slice.call(arguments, 1);
-  return fetch(window.API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit', redirect: 'follow' })
-    .then(function (r) { if (!r.ok) throw new Error('連線失敗（' + r.status + '）'); return r.json(); })
-    .then(function (j) { if (!j.ok) throw new Error(j.error || '發生錯誤'); return j.data; });
+  var read = /^(getPublicConfig|adminData)$/.test(fn);
+  function once(ms) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : null;
+    var req = read
+      ? fetch(window.API_URL + '?api=' + encodeURIComponent(JSON.stringify({ fn: fn, args: args })) + '&_=' + Date.now(), { method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store', signal: ctl && ctl.signal })
+      : fetch(window.API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit', redirect: 'follow', signal: ctl && ctl.signal });
+    return req.then(function (r) { if (!r.ok) throw new Error('連線失敗（' + r.status + '）'); return r.json(); })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+  function attempt(n) {
+    return once(read ? 10000 : 30000).catch(function (e) {
+      if (read && n < 4) return new Promise(function (r) { setTimeout(r, 600 * n); }).then(function () { return attempt(n + 1); });
+      throw (e && e.name === 'AbortError') ? new Error('連線逾時，請檢查網路後重新整理') : e;
+    });
+  }
+  return attempt(1).then(function (j) { if (!j.ok) throw new Error(j.error || '發生錯誤'); return j.data; });
 }
 var WEB = !HAS_GAS && typeof window.API_URL === 'string';
 var API = WEB ? {
