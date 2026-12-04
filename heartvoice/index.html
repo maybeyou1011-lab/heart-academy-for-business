@@ -554,13 +554,22 @@ function web(fn) {
     return req.then(function (r) { if (!r.ok) throw new Error('連線失敗（' + r.status + '）'); return r.json(); })
       .finally(function () { if (timer) clearTimeout(timer); });
   }
-  function attempt(n) {
-    return once(read ? 10000 : 30000).catch(function (e) {
-      if (read && n < 4) return new Promise(function (r) { setTimeout(r, 600 * n); }).then(function () { return attempt(n + 1); });
-      throw (e && e.name === 'AbortError') ? new Error('連線逾時，請檢查網路後重新整理') : e;
+  function attempt() {
+    if (!read) return once(30000).catch(function (e) { throw (e && e.name === 'AbortError') ? new Error('連線逾時，請檢查網路後再試一次') : e; });
+    // 讀取：同時保險多發幾次，誰先回來用誰，避免 Google 偶發卡住
+    return new Promise(function (resolve, reject) {
+      var delays = [0, 4000, 9000, 16000, 26000], done = false, failed = 0, slowTimer;
+      slowTimer = setTimeout(function () { var m = document.querySelector('.center .spin + div'); if (!done && m) m.textContent = '連線較慢，正在重新連線…'; }, 4500);
+      delays.forEach(function (d) {
+        setTimeout(function () {
+          if (done) return;
+          once(20000).then(function (j) { if (!done) { done = true; clearTimeout(slowTimer); resolve(j); } })
+            .catch(function (e) { failed++; if (!done && failed === delays.length) { done = true; clearTimeout(slowTimer); reject((e && e.name === 'AbortError') ? new Error('連線逾時，請檢查網路後再試一次') : e); } });
+        }, d);
+      });
     });
   }
-  return attempt(1).then(function (j) { if (!j.ok) throw new Error(j.error || '發生錯誤'); return j.data; });
+  return attempt().then(function (j) { if (!j.ok) throw new Error(j.error || '發生錯誤'); return j.data; });
 }
 var WEB = !HAS_GAS && typeof window.API_URL === 'string';
 var API = WEB ? {
@@ -618,7 +627,7 @@ var VOTED_KEY = 'xsmk_voted';
 async function bootStudent() {
   render(loadingView());
   try { S.cfg = await API.getPublicConfig(); }
-  catch (e) { return render(messageView('連線出了點問題', '請重新整理頁面再試一次。<br>' + esc(e.message))); }
+  catch (e) { render(messageView('連線出了點問題', '網路有點不穩，請再試一次。<br>' + esc(e.message) + '<br><br><button class="btn btn-gold" id="retry" style="max-width:220px">重新載入</button>')); var rb = document.getElementById('retry'); if (rb) rb.onclick = function () { location.reload(); }; return; }
   if (!S.cfg.open) return render(messageView('投票已經截止', '謝謝你今晚的陪伴，<br>一起期待頒獎時刻吧！'));
   if (!S.cfg.nominees.length) return render(messageView('投票還沒開始', '主辦方正在準備候選人名單，<br>請稍後再重新整理一次。'));
   S.step = 0; S.picks = {};
